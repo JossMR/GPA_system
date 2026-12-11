@@ -92,7 +92,7 @@ export async function POST(request: NextRequest) {
                 CLI_canton,
                 CLI_district,
                 CLI_neighborhood
-            FROM gpa_clients
+            FROM GPA_Clients
             WHERE CLI_id = ?`,
             [insertId]
         );

@@ -5,7 +5,7 @@ export async function GET(request: NextRequest) {
     try {
         const totals = await executeQuery(
             `SELECT 
-                (SELECT COUNT(CLI_id) FROM gpa_clients) as totalClients,
+                (SELECT COUNT(CLI_id) FROM GPA_Clients) as totalClients,
                 (SELECT COUNT(PRJ_id) FROM gpa_projects) as totalProjects`
         );
         const totalClients = totals[0]?.totalClients || 0;

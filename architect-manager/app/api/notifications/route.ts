@@ -214,7 +214,7 @@ export async function POST(request: NextRequest) {
                   NOT_description,
                   PRJ_id,
                   NTP_id
-              FROM gpa_notifications
+              FROM GPA_Notifications
               WHERE NOT_id = ?`,
               [insertId]
           );

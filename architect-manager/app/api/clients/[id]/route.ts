@@ -132,7 +132,7 @@ export async function PUT(request: NextRequest, { params }: { params: { id: stri
         CLI_canton,
         CLI_district,
         CLI_neighborhood
-      FROM gpa_clients
+      FROM GPA_Clients
       WHERE CLI_id = ?`,
       [clientId]
     );
