@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { executeQuery, executeTransaction } from '@/lib/database';
 import { GPARole } from '@/models/GPA_role';
-import { GPAPermission } from '@/models/GPA_permission';
+import { GPAPermission } from '@/models/GPA_Permission';
 import { GPANotificationsTypes } from '@/models/GPA_notificationType';
 
 export async function GET(request: NextRequest) {
@@ -130,7 +130,7 @@ export async function POST(request: NextRequest) {
                   ROL_id,
                   ROL_name,
                   ROL_notifications_for
-              FROM gpa_roles
+              FROM GPA_Roles
               WHERE ROL_id = ?`,
             [insertId]
         );

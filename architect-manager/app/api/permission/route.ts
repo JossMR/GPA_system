@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { executeQuery, executeTransaction } from '@/lib/database'
-import { GPAPermission } from '@/models/GPA_permission'
+import { GPAPermission } from '@/models/GPA_Permission'
 
 export async function GET(request: NextRequest) {
     try {

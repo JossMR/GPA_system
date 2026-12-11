@@ -30,7 +30,7 @@ export async function GET() {
       `SELECT
         COUNT(PRJ_id) as totalProjects,
         ${stateCountExpressions}
-      FROM gpa_projects`
+      FROM GPA_Projects`
     ) as any[]
 
     const row = totals[0] || {}

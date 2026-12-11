@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { executeQuery } from '@/lib/database'
 import { GPARole } from '@/models/GPA_role';
-import { GPAPermission } from '@/models/GPA_permission';
+import { GPAPermission } from '@/models/GPA_Permission';
 import { GPANotificationsTypes } from '@/models/GPA_notificationType';
 
 export async function DELETE(

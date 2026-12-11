@@ -1,5 +1,5 @@
 import { GPANotificationsTypes } from "./GPA_notificationType"
-import { GPAPermission } from "./GPA_permission"
+import { GPAPermission } from "./GPA_Permission"
 
 export interface GPARole {
   ROL_id?: number

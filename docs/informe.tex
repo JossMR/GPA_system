@@ -32,7 +32,7 @@
 \section{Riesgos materializados y acciones de mitigación aplicadas}
 \begin{itemize}
   \item Pérdida o corrupción de datos durante despliegues de base de datos. Mitigación: backups, snapshots y scripts de inicialización controlados en \texttt{DataBase/}.
-  \item Vulnerabilidades en autenticación y exposición de endpoints. Mitigación: revisión de flujos de login, uso de variables de entorno para secretos, validación de entrada y restricciones por roles (modelos \texttt{GPA_permission}, \texttt{GPA_role}).
+  \item Vulnerabilidades en autenticación y exposición de endpoints. Mitigación: revisión de flujos de login, uso de variables de entorno para secretos, validación de entrada y restricciones por roles (modelos \texttt{GPA_Permission}, \texttt{GPA_role}).
   \item Retrasos por dependencias externas (p. ej. OAuth). Mitigación: flujos de fallback, caché de sesiones y pruebas mock de integración.
   \item Problemas con archivos subidos (malware, tamaños). Mitigación: validación de tipo/size en frontend y backend, escaneo básico y almacenamiento seguro.
   \item Incremento de deuda técnica por cambios de alcance. Mitigación: revisiones de código, PRs pequeños y tests automatizados.
@@ -41,7 +41,7 @@
 \section{Cambios de alcance y su impacto en el cronograma}
 \begin{itemize}
   \item Se añadieron módulos de notificaciones y pagos tras la planificación inicial, ampliando el alcance y sumando aproximadamente 2–3 semanas para integración y pruebas.
-  \item Integración de Google OAuth y refactor de roles/permiso implicaron ajustes en \texttt{auth-provider.tsx} y modelos (\texttt{GPA_user}, \texttt{GPA_role}, \texttt{GPA_permission}), retrasando entregables de API.
+  \item Integración de Google OAuth y refactor de roles/permiso implicaron ajustes en \texttt{auth-provider.tsx} y modelos (\texttt{GPA_user}, \texttt{GPA_role}, \texttt{GPA_Permission}), retrasando entregables de API.
   \item Dockerizar el entorno completo trajo trabajo adicional en scripts de arranque, pero mejoró la reproducibilidad y redujo errores en despliegues.
   \item Para mitigar el impacto se priorizaron entregables críticos (login, operaciones CRUD básicas, reportes esenciales) y se pospusieron funcionalidades no críticas a iteraciones siguientes.
 \end{itemize}
@@ -130,7 +130,7 @@ docker-compose up --build
 \section{Seguridad: autenticación, autorización y manejo de datos sensibles}
 \begin{itemize}
   \item Autenticación: OAuth (Google) vía \texttt{GoogleLogin.tsx} y gestión de sesiones en \texttt{auth-provider.tsx}. Mantener secretos en variables de entorno.
-  \item Autorización: modelos de roles y permisos (\texttt{GPA_role}, \texttt{GPA_permission}) y comprobaciones server-side en rutas API.
+  \item Autorización: modelos de roles y permisos (\texttt{GPA_role}, \texttt{GPA_Permission}) y comprobaciones server-side en rutas API.
   \item Manejo de datos sensibles: no almacenar secretos en el repo, usar conexiones cifradas en producción y encriptar campos sensibles si aplica.
   \item Validación y saneamiento: validación en frontend y backend; consultas parametrizadas para prevenir SQL injection.
   \item Operacional: rotación de claves, restringir permisos de cuentas de servicio, logs sin datos sensibles y backups periódicos.
