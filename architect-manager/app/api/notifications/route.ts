@@ -35,7 +35,7 @@ export async function GET(request: NextRequest) {
     const baseFrom = `
       FROM GPA_Notifications n
       LEFT JOIN GPA_Users u ON u.USR_id = n.NOT_creator_user_id
-      LEFT JOIN GPA_Notifications_Types nt ON nt.NTP_id = n.NTP_id
+      LEFT JOIN GPA_Notifications_types nt ON nt.NTP_id = n.NTP_id
       ${scope === 'received' ? 'INNER JOIN GPA_UsersXGPA_Notifications uxn ON uxn.NOT_id = n.NOT_id' : ''}
     `
 
@@ -172,7 +172,7 @@ export async function POST(request: NextRequest) {
           const results = await executeTransaction([
               {
                   query: `
-                      INSERT INTO gpa_notifications (
+                      INSERT INTO GPA_Notifications (
                       NOT_name,
                       NOT_creator_user_id,
                       NOT_created_at,

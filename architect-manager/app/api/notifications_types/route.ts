@@ -10,7 +10,7 @@ export async function GET(request: NextRequest) {
             `SELECT 
                 nt.NTP_id,
                 nt.NTP_name
-            FROM gpa_notifications_types nt`
+            FROM GPA_Notifications_types nt`
 
         const params: any[] = []
         if (roleId) {

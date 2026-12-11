@@ -11,7 +11,7 @@ export async function GET(request: NextRequest) {
                 r.ROL_id,
                 r.ROL_name,
                 r.ROL_notifications_for
-            FROM gpa_roles r`
+            FROM GPA_Roles r`
         );
         await Promise.all(roles.map(async (role, index) => {
             // Fetch permissions for each role
@@ -79,7 +79,7 @@ export async function POST(request: NextRequest) {
         const results = await executeTransaction([
             {
                 query: `
-                      INSERT INTO gpa_roles (
+                      INSERT INTO GPA_Roles (
                       ROL_name,
                       ROL_notifications_for
                       ) VALUES (?, ?)

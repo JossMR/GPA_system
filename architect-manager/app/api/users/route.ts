@@ -90,7 +90,7 @@ export async function GET(request: NextRequest) {
                 USR_last_access_date,
                 r.ROL_name
             FROM GPA_Users us
-            JOIN gpa_roles r ON us.usr_role_id = r.rol_id`;
+            JOIN GPA_Roles r ON us.usr_role_id = r.rol_id`;
 
     if (!hasServerFilters) {
       const users: GPAUser[] = await executeQuery(fullUsersQuery);
@@ -135,7 +135,7 @@ export async function GET(request: NextRequest) {
     const countResult = await executeQuery(
       `SELECT COUNT(us.USR_id) as totalUsers
        FROM GPA_Users us
-       JOIN gpa_roles r ON us.usr_role_id = r.rol_id
+       JOIN GPA_Roles r ON us.usr_role_id = r.rol_id
        ${whereClause}`,
       filterParams
     );
@@ -147,13 +147,13 @@ export async function GET(request: NextRequest) {
     const totalAdminUsersResult = await executeQuery(
       `SELECT COUNT(us.USR_id) as totalAdminUsers
        FROM GPA_Users us
-       JOIN gpa_roles r ON us.usr_role_id = r.rol_id
+       JOIN GPA_Roles r ON us.usr_role_id = r.rol_id
        WHERE LOWER(r.ROL_name) = 'admin'`
     );
     const totalRegularUsersResult = await executeQuery(
       `SELECT COUNT(us.USR_id) as totalRegularUsers
        FROM GPA_Users us
-       JOIN gpa_roles r ON us.usr_role_id = r.rol_id
+       JOIN GPA_Roles r ON us.usr_role_id = r.rol_id
        WHERE LOWER(r.ROL_name) != 'admin'`
     );
 
@@ -226,7 +226,7 @@ export async function PUT(req: NextRequest) {
     const currentUserResult = await executeQuery(
       `SELECT us.USR_id, us.USR_active, LOWER(r.ROL_name) as roleName
        FROM GPA_Users us
-       JOIN gpa_roles r ON us.USR_role_id = r.ROL_id
+       JOIN GPA_Roles r ON us.USR_role_id = r.ROL_id
        WHERE us.USR_id = ?`,
       [updatedUser.USR_id]
     );
@@ -239,7 +239,7 @@ export async function PUT(req: NextRequest) {
     }
 
     const targetRoleResult = await executeQuery(
-      'SELECT LOWER(ROL_name) as roleName FROM gpa_roles WHERE ROL_id = ?',
+      'SELECT LOWER(ROL_name) as roleName FROM GPA_Roles WHERE ROL_id = ?',
       [updatedUser.USR_role_id]
     );
     const targetRole = ((targetRoleResult as any[])[0] as { roleName?: string } | undefined)?.roleName;
@@ -258,7 +258,7 @@ export async function PUT(req: NextRequest) {
       const otherActiveAdminsResult = await executeQuery(
         `SELECT COUNT(us.USR_id) as totalAdmins
          FROM GPA_Users us
-         JOIN gpa_roles r ON us.USR_role_id = r.ROL_id
+         JOIN GPA_Roles r ON us.USR_role_id = r.ROL_id
          WHERE LOWER(r.ROL_name) = 'admin'
            AND us.USR_active = 1
            AND us.USR_id <> ?`,

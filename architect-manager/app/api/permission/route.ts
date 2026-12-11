@@ -13,8 +13,8 @@ export async function GET(request: NextRequest) {
                 p.SCN_id,
                 s.SCN_name as screen_name,
                 pt.PTY_name as permission_type
-            FROM gpa_permission p LEFT JOIN gpa_screen s on p.SCN_id=s.SCN_id
-            LEFT JOIN gpa_permission_type pt on p.PTY_id=pt.PTY_id`
+            FROM GPA_Permission p LEFT JOIN GPA_Screen s on p.SCN_id=s.SCN_id
+            LEFT JOIN GPA_Permission_type pt on p.PTY_id=pt.PTY_id`
 
         const params: any[] = []
         if (roleId) {

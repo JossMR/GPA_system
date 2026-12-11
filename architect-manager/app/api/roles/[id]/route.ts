@@ -204,7 +204,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
         r.ROL_id,
         r.ROL_name,
         r.ROL_notifications_for
-      FROM gpa_roles r
+      FROM GPA_Roles r
       WHERE r.ROL_id = ?`,
       [rolId]
     );
