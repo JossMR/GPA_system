@@ -24,7 +24,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
         CLI_district,
         CLI_neighborhood,
         count(gpa_p.PRJ_id) as CLI_projects_amount
-      FROM gpa_clients gpa_c
+      FROM GPA_Clients gpa_c
       LEFT JOIN GPA_Projects gpa_p ON gpa_c.CLI_id = gpa_p.PRJ_client_id
       WHERE gpa_c.CLI_id = ?
       GROUP BY gpa_c.CLI_id`,
@@ -54,7 +54,7 @@ export async function PUT(request: NextRequest, { params }: { params: { id: stri
       );
     }
     const clientsWithSameEmail = await executeQuery(
-      'SELECT * FROM gpa_clients cl WHERE cl.cli_email = ? and cl.CLI_id != ?',
+      'SELECT * FROM GPA_Clients cl WHERE cl.cli_email = ? and cl.CLI_id != ?',
       [updatedClient.CLI_email, clientId]
     );
     if (!Array.isArray(clientsWithSameEmail) || clientsWithSameEmail.length !== 0) {
@@ -64,7 +64,7 @@ export async function PUT(request: NextRequest, { params }: { params: { id: stri
       );
     }
     const clientsWithSameIdentification = await executeQuery(
-      'SELECT * FROM gpa_clients WHERE CLI_identification = ? and CLI_id != ?',
+      'SELECT * FROM GPA_Clients WHERE CLI_identification = ? and CLI_id != ?',
       [updatedClient.CLI_identification, clientId]
     );
     if (!Array.isArray(clientsWithSameIdentification) || clientsWithSameIdentification.length !== 0) {
@@ -76,7 +76,7 @@ export async function PUT(request: NextRequest, { params }: { params: { id: stri
     await executeTransaction([
       {
         query: `
-          UPDATE gpa_clients SET
+          UPDATE GPA_Clients SET
             CLI_name = ?,
             CLI_email = ?,
             CLI_phone = ?,

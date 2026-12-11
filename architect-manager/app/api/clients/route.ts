@@ -13,7 +13,7 @@ export async function POST(request: NextRequest) {
             );
         }
         const clientsWithSameEmail = await executeQuery(
-            'SELECT * FROM gpa_clients cl WHERE cl.cli_email = ?',
+            'SELECT * FROM GPA_Clients cl WHERE cl.cli_email = ?',
             [newClient.CLI_email]
         );
         if (!Array.isArray(clientsWithSameEmail) || clientsWithSameEmail.length !== 0) {
@@ -23,7 +23,7 @@ export async function POST(request: NextRequest) {
             );
         }
         const clientsWithSameIdentification = await executeQuery(
-            'SELECT * FROM gpa_clients WHERE CLI_identification = ?',
+            'SELECT * FROM GPA_Clients WHERE CLI_identification = ?',
             [newClient.CLI_identification]
         );
         if (!Array.isArray(clientsWithSameIdentification) || clientsWithSameIdentification.length !== 0) {
@@ -35,7 +35,7 @@ export async function POST(request: NextRequest) {
         const results = await executeTransaction([
             {
                 query: `
-                    INSERT INTO gpa_clients (
+                    INSERT INTO GPA_Clients (
                     CLI_name,
                     CLI_email,
                     CLI_phone,
@@ -144,7 +144,7 @@ export async function GET(request: NextRequest) {
 
         const countResult = await executeQuery(
             `SELECT COUNT(gpa_c.CLI_id) as totalClients
-            FROM gpa_clients gpa_c
+            FROM GPA_Clients gpa_c
             ${whereClause}`,
             filterParams
         );
@@ -170,7 +170,7 @@ export async function GET(request: NextRequest) {
                 CLI_district,
                 CLI_neighborhood,
                 count(gpa_p.PRJ_id) as CLI_projects_amount
-            FROM gpa_clients gpa_c LEFT JOIN GPA_Projects gpa_p on gpa_c.CLI_id=gpa_p.PRJ_client_id
+            FROM GPA_Clients gpa_c LEFT JOIN GPA_Projects gpa_p on gpa_c.CLI_id=gpa_p.PRJ_client_id
             ${whereClause}
             GROUP BY gpa_c.CLI_id
             ORDER BY gpa_c.${orderBy} ${orderDir}

@@ -92,7 +92,7 @@ export async function GET(request: NextRequest) {
     const totalResult = await executeQuery(
       `SELECT COUNT(p.PRJ_id) as totalProjects
       FROM GPA_Projects p
-      LEFT JOIN gpa_clients c ON c.CLI_id = p.PRJ_client_id
+      LEFT JOIN GPA_Clients c ON c.CLI_id = p.PRJ_client_id
       LEFT JOIN gpa_types t ON t.TYP_id = p.PRJ_type_id
       ${whereClause}`,
       filterParams
@@ -118,7 +118,7 @@ export async function GET(request: NextRequest) {
         t.TYP_id,
         t.TYP_name
       FROM GPA_Projects p
-      LEFT JOIN gpa_clients c ON c.CLI_id = p.PRJ_client_id
+      LEFT JOIN GPA_Clients c ON c.CLI_id = p.PRJ_client_id
       LEFT JOIN gpa_types t ON t.TYP_id = p.PRJ_type_id
       ${whereClause}
       ORDER BY ${orderBySql} ${orderDir}
