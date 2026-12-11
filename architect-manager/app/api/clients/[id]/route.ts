@@ -25,7 +25,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
         CLI_neighborhood,
         count(gpa_p.PRJ_id) as CLI_projects_amount
       FROM gpa_clients gpa_c
-      LEFT JOIN gpa_projects gpa_p ON gpa_c.CLI_id = gpa_p.PRJ_client_id
+      LEFT JOIN GPA_Projects gpa_p ON gpa_c.CLI_id = gpa_p.PRJ_client_id
       WHERE gpa_c.CLI_id = ?
       GROUP BY gpa_c.CLI_id`,
       [clientId]

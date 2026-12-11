@@ -22,7 +22,7 @@ export async function POST(req: NextRequest) {
     }
     // Check if a user with the same email already exists
     const usersWithSameEmail = await executeQuery(
-      'SELECT * FROM gpa_users us WHERE us.usr_email = ?',
+      'SELECT * FROM GPA_Users us WHERE us.usr_email = ?',
       [newUser.USR_email]
     );
     if (usersWithSameEmail.length !== 0 || !Array.isArray(usersWithSameEmail)){
@@ -40,7 +40,7 @@ export async function POST(req: NextRequest) {
     // Insert the new user into the database
     const results = await executeTransaction([
       {
-        query: 'INSERT INTO gpa_users (USR_email, USR_active, USR_role_id, USR_name, USR_f_lastname, USR_s_lastname, USR_creation_date) VALUES (?, ?, ?, ?, ?, ?, ?)',
+        query: 'INSERT INTO GPA_Users (USR_email, USR_active, USR_role_id, USR_name, USR_f_lastname, USR_s_lastname, USR_creation_date) VALUES (?, ?, ?, ?, ?, ?, ?)',
         params: [newUser.USR_email, newUser.USR_active, newUser.USR_role_id, newUser.USR_name, newUser.USR_f_lastname, newUser.USR_s_lastname, getLocalMySQLDateTime()]
       }
     ]);
@@ -48,7 +48,7 @@ export async function POST(req: NextRequest) {
     const insertResult = results[0] as any;
     const insertId = insertResult.insertId;
     const result = await executeQuery(
-      'SELECT USR_id, USR_email, USR_active, USR_role_id, USR_name, USR_f_lastname, USR_s_lastname, USR_creation_date, USR_last_access_date FROM gpa_users WHERE USR_id = ?',
+      'SELECT USR_id, USR_email, USR_active, USR_role_id, USR_name, USR_f_lastname, USR_s_lastname, USR_creation_date, USR_last_access_date FROM GPA_Users WHERE USR_id = ?',
       [insertId]
     );
     const user: GPAUser = result[0] as GPAUser;
@@ -89,7 +89,7 @@ export async function GET(request: NextRequest) {
                 USR_creation_date,
                 USR_last_access_date,
                 r.ROL_name
-            FROM gpa_users us
+            FROM GPA_Users us
             JOIN gpa_roles r ON us.usr_role_id = r.rol_id`;
 
     if (!hasServerFilters) {
@@ -134,7 +134,7 @@ export async function GET(request: NextRequest) {
 
     const countResult = await executeQuery(
       `SELECT COUNT(us.USR_id) as totalUsers
-       FROM gpa_users us
+       FROM GPA_Users us
        JOIN gpa_roles r ON us.usr_role_id = r.rol_id
        ${whereClause}`,
       filterParams
@@ -142,17 +142,17 @@ export async function GET(request: NextRequest) {
     const totalUsers = Number((countResult as any[])[0]?.totalUsers || 0);
     const totalPages = Math.ceil(totalUsers / limit);
     const totalActiveUsersResult = await executeQuery(
-      'SELECT COUNT(USR_id) as totalActiveUsers FROM gpa_users WHERE USR_active = 1'
+      'SELECT COUNT(USR_id) as totalActiveUsers FROM GPA_Users WHERE USR_active = 1'
     );
     const totalAdminUsersResult = await executeQuery(
       `SELECT COUNT(us.USR_id) as totalAdminUsers
-       FROM gpa_users us
+       FROM GPA_Users us
        JOIN gpa_roles r ON us.usr_role_id = r.rol_id
        WHERE LOWER(r.ROL_name) = 'admin'`
     );
     const totalRegularUsersResult = await executeQuery(
       `SELECT COUNT(us.USR_id) as totalRegularUsers
-       FROM gpa_users us
+       FROM GPA_Users us
        JOIN gpa_roles r ON us.usr_role_id = r.rol_id
        WHERE LOWER(r.ROL_name) != 'admin'`
     );
@@ -204,7 +204,7 @@ export async function PUT(req: NextRequest) {
       );
     }
     const usersWithSameEmail = await executeQuery(
-      'SELECT * FROM gpa_users us WHERE us.usr_email = ? and us.USR_id != ?',
+      'SELECT * FROM GPA_Users us WHERE us.usr_email = ? and us.USR_id != ?',
       [updatedUser.USR_email, updatedUser.USR_id]
     );
     if (!Array.isArray(usersWithSameEmail) || usersWithSameEmail.length !== 0) {
@@ -214,7 +214,7 @@ export async function PUT(req: NextRequest) {
       );
     }
     const activeUsers: GPAUser[] = await executeQuery(
-      'SELECT * FROM gpa_users WHERE USR_active = 1'
+      'SELECT * FROM GPA_Users WHERE USR_active = 1'
     );
     if (activeUsers.length === 1 && activeUsers[0].USR_id === updatedUser.USR_id && updatedUser.USR_active === 0) {
       return NextResponse.json(
@@ -225,7 +225,7 @@ export async function PUT(req: NextRequest) {
 
     const currentUserResult = await executeQuery(
       `SELECT us.USR_id, us.USR_active, LOWER(r.ROL_name) as roleName
-       FROM gpa_users us
+       FROM GPA_Users us
        JOIN gpa_roles r ON us.USR_role_id = r.ROL_id
        WHERE us.USR_id = ?`,
       [updatedUser.USR_id]
@@ -257,7 +257,7 @@ export async function PUT(req: NextRequest) {
     if (currentIsAdmin && !nextIsAdminActive) {
       const otherActiveAdminsResult = await executeQuery(
         `SELECT COUNT(us.USR_id) as totalAdmins
-         FROM gpa_users us
+         FROM GPA_Users us
          JOIN gpa_roles r ON us.USR_role_id = r.ROL_id
          WHERE LOWER(r.ROL_name) = 'admin'
            AND us.USR_active = 1
@@ -276,7 +276,7 @@ export async function PUT(req: NextRequest) {
     // Update the user in the database
     await executeTransaction([
       {
-        query: `UPDATE gpa_users SET 
+        query: `UPDATE GPA_Users SET 
           USR_email = ?, 
           USR_active = ?, 
           USR_role_id = ?, 
@@ -297,7 +297,7 @@ export async function PUT(req: NextRequest) {
     ]);
     // Get the updated user's details
     const result = await executeQuery(
-      'SELECT USR_id, USR_email, USR_active, USR_role_id, USR_name, USR_f_lastname, USR_s_lastname, USR_creation_date, USR_last_access_date FROM gpa_users WHERE USR_id = ?',
+      'SELECT USR_id, USR_email, USR_active, USR_role_id, USR_name, USR_f_lastname, USR_s_lastname, USR_creation_date, USR_last_access_date FROM GPA_Users WHERE USR_id = ?',
       [updatedUser.USR_id]
     );
     const user: GPAUser = result[0] as GPAUser;

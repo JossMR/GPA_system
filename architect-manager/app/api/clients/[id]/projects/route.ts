@@ -29,7 +29,7 @@ export async function GET(
         PRJ_canton,
         PRJ_district,
         PRJ_neighborhood
-      FROM gpa_projects 
+      FROM GPA_Projects 
       WHERE PRJ_client_id = ?
       ORDER BY PRJ_entry_date DESC`,
       [clientId]

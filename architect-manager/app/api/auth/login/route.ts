@@ -3,7 +3,7 @@ import { executeQuery,executeTransaction } from '@/lib/database';
 import { GPAUser,getLocalMySQLDateTime } from '@/models/GPA_user';
 export async function GET(request: NextRequest) {
   try {
-    const users = await executeQuery('SELECT * FROM gpa_users LIMIT 10');
+    const users = await executeQuery('SELECT * FROM GPA_Users LIMIT 10');
     
     return NextResponse.json({
       message: "Conexión exitosa a la base de datos",
@@ -32,7 +32,7 @@ export async function POST(request: NextRequest) {
     }
     
     const users = await executeQuery(
-      'SELECT id, username, password FROM gpa_users WHERE username = ? LIMIT 1',
+      'SELECT id, username, password FROM GPA_Users WHERE username = ? LIMIT 1',
       [username]
     );
     
@@ -81,7 +81,7 @@ export async function PUT(req: NextRequest) {
     // Update last access date
     await executeTransaction([
       {
-        query: `UPDATE gpa_users SET 
+        query: `UPDATE GPA_Users SET 
           USR_last_access_date = ?
           WHERE USR_id = ?`,
         params: [
@@ -92,7 +92,7 @@ export async function PUT(req: NextRequest) {
     ]);
     // Get the updated user's details
     const result = await executeQuery(
-      'SELECT USR_id, USR_email, USR_active, USR_role_id, USR_name, USR_f_lastname, USR_s_lastname, USR_creation_date, USR_last_access_date FROM gpa_users WHERE USR_id = ?',
+      'SELECT USR_id, USR_email, USR_active, USR_role_id, USR_name, USR_f_lastname, USR_s_lastname, USR_creation_date, USR_last_access_date FROM GPA_Users WHERE USR_id = ?',
       [updatedUser.USR_id]
     );
     const user: GPAUser = result[0] as GPAUser;

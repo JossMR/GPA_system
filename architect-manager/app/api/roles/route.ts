@@ -100,7 +100,7 @@ export async function POST(request: NextRequest) {
         if (permissionIds.length > 0) {
             const rolePermissionInserts = permissionIds.map(permissionId => ({
                 query: `
-                INSERT INTO gpa_permissionxgpa_roles (PSN_id, ROL_id)
+                INSERT INTO GPA_PermissionXGPA_Roles (PSN_id, ROL_id)
                 VALUES (?, ?)
               `,
                 params: [permissionId, insertId]
@@ -116,7 +116,7 @@ export async function POST(request: NextRequest) {
         if (notificationTypeIds.length > 0) {
             const roleNotificationTypeInserts = notificationTypeIds.map(notificationTypeId => ({
                 query: `
-                INSERT INTO gpa_rolesxgpa_notifications_types (NTP_id, ROL_id)
+                INSERT INTO GPA_RolesXGPA_Notifications_types (NTP_id, ROL_id)
                 VALUES (?, ?)
               `,
                 params: [notificationTypeId, insertId]

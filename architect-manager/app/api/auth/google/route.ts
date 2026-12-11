@@ -86,7 +86,7 @@ export async function POST(request: NextRequest) {
       CONCAT(gpa_s.SCN_name, ':', gpa_pt.PTY_name) 
       SEPARATOR '|'
     ) as permissions_data
-  FROM gpa_users gpa_u 
+  FROM GPA_Users gpa_u 
   JOIN GPA_Roles gpa_r ON gpa_u.USR_role_id = gpa_r.ROL_id 
   LEFT JOIN GPA_PermissionXGPA_Roles gpa_pxr ON gpa_r.ROL_id = gpa_pxr.ROL_id
   LEFT JOIN GPA_Permission gpa_p ON gpa_pxr.PSN_id = gpa_p.PSN_id

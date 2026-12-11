@@ -16,7 +16,7 @@ export async function GET(request: NextRequest) {
         if (roleId) {
             const rolIdNum = parseInt(roleId)
             if (!isNaN(rolIdNum)) {
-                query += ` JOIN gpa_rolesXGPA_notifications_types rn ON rn.NTP_id = nt.NTP_id
+                query += ` JOIN GPA_RolesXGPA_Notifications_types rn ON rn.NTP_id = nt.NTP_id
                         WHERE rn.ROL_id = ?`
                 params.push(rolIdNum)
             }

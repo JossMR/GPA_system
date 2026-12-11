@@ -170,7 +170,7 @@ export async function GET(request: NextRequest) {
                 CLI_district,
                 CLI_neighborhood,
                 count(gpa_p.PRJ_id) as CLI_projects_amount
-            FROM gpa_clients gpa_c LEFT JOIN gpa_projects gpa_p on gpa_c.CLI_id=gpa_p.PRJ_client_id
+            FROM gpa_clients gpa_c LEFT JOIN GPA_Projects gpa_p on gpa_c.CLI_id=gpa_p.PRJ_client_id
             ${whereClause}
             GROUP BY gpa_c.CLI_id
             ORDER BY gpa_c.${orderBy} ${orderDir}
