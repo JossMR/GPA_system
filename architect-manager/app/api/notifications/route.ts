@@ -198,7 +198,7 @@ export async function POST(request: NextRequest) {
           // Insert into GPA_UsersXGPA_Notifications for each destination user
           const userNotificationInserts = newNotification.destination_users_ids.map(userId => ({
               query: `
-                  INSERT INTO gpa_usersxgpa_notifications (USR_id, NOT_id, uxn_read)
+                  INSERT INTO GPA_UsersXGPA_Notifications (USR_id, NOT_id, uxn_read)
                   VALUES (?, ?, ?)
               `,
               params: [userId[0], insertId, false]
