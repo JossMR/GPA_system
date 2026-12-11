@@ -162,7 +162,7 @@ export async function GET(request: NextRequest) {
           pc.PRJ_id,
           c.CAT_name
         FROM GPA_ProjectsXGPA_Categories pc
-        INNER JOIN gpa_categories c ON c.CAT_id = pc.CAT_id
+        INNER JOIN GPA_Categories c ON c.CAT_id = pc.CAT_id
         WHERE pc.PRJ_id IN (${placeholders})`,
         projectIds
       ) as Array<{ PRJ_id: number; CAT_name: string }>
