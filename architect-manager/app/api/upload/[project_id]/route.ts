@@ -3,6 +3,11 @@ import { writeFile, mkdir, readdir, stat } from 'fs/promises'
 import { existsSync } from 'fs'
 import path from 'path'
 import { executeQuery } from '@/lib/database'
+import {
+  getProjectUploadDir,
+  resolveUploadFilePath,
+  toProjectUploadUrl
+} from '@/lib/uploads'
 
 export async function GET(
   request: NextRequest,
@@ -53,8 +58,8 @@ export async function GET(
     // Calculate file sizes for existing files
     for (const file of fileDetails) {
       try {
-        const fullPath = path.join(process.cwd(), 'public', file.filePath)
-        if (existsSync(fullPath)) {
+        const fullPath = resolveUploadFilePath(file.filePath)
+        if (fullPath && existsSync(fullPath)) {
           const stats = await stat(fullPath)
           file.fileSize = stats.size
           file.lastModified = stats.mtime
@@ -112,8 +117,8 @@ export async function POST(
     const baseName = path.basename(originalName, fileExtension)
     const uniqueFileName = `${baseName}_${timestamp}${fileExtension}`
 
-    // Create directory structure: /uploads/projects/{project_id}/
-    const uploadDir = path.join(process.cwd(), 'public', 'uploads', 'projects', projectId)
+    // Create directory structure: <project-root>/uploads/projects/{project_id}/
+    const uploadDir = getProjectUploadDir(projectId)
     
     // Create directory if it doesn't exist
     if (!existsSync(uploadDir)) {
@@ -127,7 +132,7 @@ export async function POST(
     await writeFile(filePath, buffer)
 
     // Public URL path
-    const publicPath = `/uploads/projects/${projectId}/${uniqueFileName}`
+    const publicPath = toProjectUploadUrl(projectId, uniqueFileName)
 
     // Get or create file type based on extension
     let filetypeId = 1; // Default file type ID

@@ -3,12 +3,14 @@ import { readFile, stat, unlink } from 'fs/promises'
 import { existsSync } from 'fs'
 import path from 'path'
 import { executeQuery } from '@/lib/database'
+import { resolveUploadFilePath } from '@/lib/uploads'
 
 export async function GET(
   request: NextRequest,
   { params }: { params: Promise<{ project_id: string; filename: string }> }
 ) {
   try {
+    console.log('GET request received for file download')
     const resolvedParams = await params;
     const { project_id: projectId, filename } = resolvedParams
 
@@ -31,16 +33,18 @@ export async function GET(
     const documents = await executeQuery(documentQuery, [projectIdNum, `%${filename}`]) as any[]
     
     if (documents.length === 0) {
+      console.error(`Documento no encontrado en la base de datos para proyecto ID ${projectIdNum} y archivo ${filename}`)
       return NextResponse.json({ error: 'Documento no encontrado en la base de datos' }, { status: 404 })
     }
 
     const document = documents[0]
-    const filePath = path.join(process.cwd(), 'public', document.DOC_file_path)
+    const filePath = resolveUploadFilePath(document.DOC_file_path)
     
-    if (!existsSync(filePath)) {
+    if (!filePath || !existsSync(filePath)) {
+      console.error(`Archivo físico no encontrado: ${filePath}`)
       return NextResponse.json({ error: 'Archivo físico no encontrado' }, { status: 404 })
     }
-
+    console.log(`Archivo encontrado: ${filePath}`)
     // Get file stats
     const stats = await stat(filePath)
     
@@ -130,10 +134,10 @@ export async function DELETE(
     }
 
     const document = documents[0]
-    const filePath = path.join(process.cwd(), 'public', document.DOC_file_path)
+    const filePath = resolveUploadFilePath(document.DOC_file_path)
     
     // Delete physical file if it exists
-    if (existsSync(filePath)) {
+    if (filePath && existsSync(filePath)) {
       await unlink(filePath)
     }
 

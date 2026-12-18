@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { writeFile, mkdir, readdir, stat } from 'fs/promises'
 import { existsSync } from 'fs'
 import path from 'path'
+import { getProjectUploadDir, toProjectUploadUrl } from '@/lib/uploads'
 
 export async function GET(request: NextRequest) {
   try {
@@ -19,8 +20,8 @@ export async function GET(request: NextRequest) {
     }
 
     // Get project directory
-    const projectDir = path.join(process.cwd(), 'public', 'uploads', 'projects', projectId)
-    
+    const projectDir = getProjectUploadDir(projectId)
+
     if (!existsSync(projectDir)) {
       return NextResponse.json({ files: [] }, { status: 200 })
     }
@@ -36,7 +37,7 @@ export async function GET(request: NextRequest) {
         
         return {
           fileName,
-          filePath: `/uploads/projects/${projectId}/${fileName}`,
+          filePath: toProjectUploadUrl(projectId, fileName),
           fileSize: stats.size,
           uploadDate: stats.birthtime,
           lastModified: stats.mtime
@@ -89,8 +90,8 @@ export async function POST(request: NextRequest) {
     const baseName = path.basename(originalName, fileExtension)
     const uniqueFileName = `${baseName}_${timestamp}${fileExtension}`
 
-    // Create directory structure: /uploads/projects/{project_id}/
-    const uploadDir = path.join(process.cwd(), 'public', 'uploads', 'projects', projectId)
+    // Create directory structure: <project-root>/uploads/projects/{project_id}/
+    const uploadDir = getProjectUploadDir(projectId)
     
     // Create directory if it doesn't exist
     if (!existsSync(uploadDir)) {
@@ -104,7 +105,7 @@ export async function POST(request: NextRequest) {
     await writeFile(filePath, buffer)
 
     // Return the public URL path
-    const publicPath = `/uploads/projects/${projectId}/${uniqueFileName}`
+    const publicPath = toProjectUploadUrl(projectId, uniqueFileName)
 
     return NextResponse.json({
       message: 'Archivo subido exitosamente',
